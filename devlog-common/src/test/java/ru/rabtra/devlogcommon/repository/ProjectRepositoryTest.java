@@ -3,8 +3,8 @@ package ru.rabtra.devlogcommon.repository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
-import ru.rabtra.model.Project;
-import ru.rabtra.repository.ProjectRepository;
+import ru.rabtra.devlogcommon.model.Project;
+
 import java.time.LocalDateTime;
 import java.util.Optional;
 

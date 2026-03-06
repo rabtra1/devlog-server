@@ -3,10 +3,7 @@ package ru.rabtra.devlogcommon.repository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
-import ru.rabtra.model.*;
-import ru.rabtra.repository.ProjectMembersRepository;
-import ru.rabtra.repository.ProjectRepository;
-import ru.rabtra.repository.UserRepository;
+import ru.rabtra.devlogcommon.model.*;
 
 import java.util.Optional;
 
