@@ -1,27 +1,23 @@
 package ru.rabtra.devlogapi.service;
 
 import jakarta.persistence.EntityNotFoundException;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import ru.rabtra.devlogapi.dto.request.UserRequest;
 import ru.rabtra.devlogapi.dto.response.UserResponse;
 import ru.rabtra.devlogapi.mapper.UserMapper;
 import ru.rabtra.devlogcommon.model.User;
 import ru.rabtra.devlogcommon.repository.UserRepository;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 @Service
+@RequiredArgsConstructor
 public class UserService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
-
-    @Autowired
-    public UserService(UserRepository userRepository, UserMapper userMapper) {
-        this.userRepository = userRepository;
-        this.userMapper = userMapper;
-    }
 
     public UserResponse findById(Long id) {
         return userRepository.findById(id)
