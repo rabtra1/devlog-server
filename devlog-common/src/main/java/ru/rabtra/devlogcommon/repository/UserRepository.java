@@ -1,12 +1,24 @@
 package ru.rabtra.devlogcommon.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+import ru.rabtra.devlogcommon.dto.ProjectMemberDto;
 import ru.rabtra.devlogcommon.model.User;
 
+import java.util.List;
 import java.util.Optional;
 
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findByTelegramId(Long telegramId);
+
+    @Query ("""
+        SELECT new ru.rabtra.devlogcommon.dto.ProjectMemberDto(u.id, u.name, u.telegramId, pm.role)
+        FROM User u
+        JOIN u.projectMembers pm
+        WHERE pm.project.id = :projectId
+    """)
+    List<ProjectMemberDto> findProjectMembersByProjectId(@Param("projectId") Long projectId);
 }
