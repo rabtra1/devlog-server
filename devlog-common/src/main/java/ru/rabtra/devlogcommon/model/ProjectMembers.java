@@ -35,4 +35,9 @@ public class ProjectMembers {
 
     @Column(name = "joined_at")
     private LocalDateTime joinedAt;
+
+    @PrePersist
+    protected void onCreate() {
+        this.joinedAt = LocalDateTime.now();
+    }
 }

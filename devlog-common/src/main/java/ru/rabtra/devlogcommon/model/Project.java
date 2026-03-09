@@ -35,4 +35,9 @@ public class Project {
 
     @OneToMany(mappedBy = "project")
     private Set<DailyReport>  dailyReports;
+
+    @PrePersist
+    protected void onCreate() {
+        this.createdAt = LocalDateTime.now();
+    }
 }
