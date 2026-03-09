@@ -26,7 +26,7 @@ public class UserController {
         return ResponseEntity.ok(userService.findAll());
     }
 
-    @GetMapping("{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<UserResponse> getUser(@PathVariable Long id){
         return ResponseEntity.ok(userService.findById(id));
     }
@@ -36,7 +36,7 @@ public class UserController {
         return ResponseEntity.ok(userService.findByTelegramId(telegramId));
     }
 
-    @GetMapping("{id}/projects")
+    @GetMapping("/{id}/projects")
     public ResponseEntity<List<UserProjectDto>> getUserProjects(@PathVariable Long id) {
         return ResponseEntity.ok(projectService.findProjectsByUserId(id));
     }

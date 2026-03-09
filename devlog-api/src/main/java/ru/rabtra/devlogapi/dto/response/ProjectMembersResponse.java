@@ -6,7 +6,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import ru.rabtra.devlogcommon.model.Role;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Data

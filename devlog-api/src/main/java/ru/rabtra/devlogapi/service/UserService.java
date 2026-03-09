@@ -3,9 +3,11 @@ package ru.rabtra.devlogapi.service;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import ru.rabtra.devlogapi.dto.request.UserRequest;
 import ru.rabtra.devlogapi.dto.response.UserResponse;
 import ru.rabtra.devlogapi.mapper.UserMapper;
+import ru.rabtra.devlogcommon.dto.ProjectMemberDto;
 import ru.rabtra.devlogcommon.model.User;
 import ru.rabtra.devlogcommon.repository.UserRepository;
 
@@ -15,6 +17,7 @@ import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class UserService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
@@ -28,25 +31,26 @@ public class UserService {
     public UserResponse findByTelegramId(Long telegramId) {
         Optional<User> user = userRepository.findByTelegramId(telegramId);
         return user.map(userMapper::toResponse)
-                .orElseThrow(()  -> new EntityNotFoundException("User not found: " + telegramId));
+                .orElseThrow(() -> new EntityNotFoundException("User not found: " + telegramId));
     }
 
-    public UserResponse save(UserRequest userRequest) {
-        User user = userRepository.save(userMapper.toEntity(userRequest));
-        return userMapper.toResponse(user);
+    public List<ProjectMemberDto> findProjectMembers(Long projectId) {
+        return userRepository.findProjectMembersByProjectId(projectId);
     }
 
+    @Transactional
     public void deleteById(Long id) {
         userRepository.deleteById(id);
     }
 
     public List<UserResponse> findAll() {
-        List<User> users = userRepository.findAll();
-        List<UserResponse> userResponseList = new ArrayList<>();
-        users.forEach(usr -> userResponseList.add(userMapper.toResponse(usr)));
-        return userResponseList;
+        return userRepository.findAll()
+                .stream()
+                .map(userMapper::toResponse)
+                .toList();
     }
 
+    @Transactional
     public UserResponse update(Long id, UserRequest userRequest) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("User not found: " + id));

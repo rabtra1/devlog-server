@@ -14,7 +14,4 @@ public class ProjectRequest {
 
     @NotBlank(message = "Project name cannot be empty.")
     private String name;
-
-    @NotBlank(message = "Project token cannot be empty.")
-    private String token;
 }

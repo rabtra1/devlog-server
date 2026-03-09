@@ -19,7 +19,6 @@ public class ProjectMapper {
     public Project toEntity(ProjectRequest projectRequest) {
         return Project.builder()
                 .name(projectRequest.getName())
-                .token(projectRequest.getToken())
                 .build();
     }
 }

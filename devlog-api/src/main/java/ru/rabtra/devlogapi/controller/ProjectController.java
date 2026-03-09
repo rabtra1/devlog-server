@@ -1,11 +1,17 @@
 package ru.rabtra.devlogapi.controller;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import ru.rabtra.devlogapi.dto.request.ProjectRequest;
+import ru.rabtra.devlogapi.dto.request.CreateProjectRequest;
+import ru.rabtra.devlogapi.dto.request.UserRequest;
 import ru.rabtra.devlogapi.dto.response.ProjectResponse;
+import ru.rabtra.devlogapi.dto.response.UserResponse;
 import ru.rabtra.devlogapi.service.ProjectService;
+import ru.rabtra.devlogapi.service.UserService;
+import ru.rabtra.devlogcommon.dto.ProjectMemberDto;
 
 import java.util.List;
 
@@ -14,14 +20,37 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ProjectController {
     private final ProjectService projectService;
+    private final UserService userService;
 
     @PostMapping
-    public ResponseEntity<ProjectResponse> create(@RequestBody ProjectRequest projectRequest) {
-        return ResponseEntity.ok(projectService.save(projectRequest));
+    public ResponseEntity<ProjectResponse> create(
+            @RequestBody @Valid CreateProjectRequest request
+            ) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(projectService.save(request.getProjectRequest(), request.getUserRequest()));
+    }
+
+    @PostMapping("/{id}/members")
+    public ResponseEntity<UserResponse> addDeveloper(
+            @RequestBody @Valid UserRequest request,
+            @PathVariable Long id
+    ) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(projectService.addDeveloper(request, id));
     }
 
     @GetMapping
     public ResponseEntity<List<ProjectResponse>> getProjects() {
         return ResponseEntity.ok(projectService.findAll());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ProjectResponse> getProject(@PathVariable Long id) {
+        return ResponseEntity.ok(projectService.findById(id));
+    }
+
+    @GetMapping("/{id}/members")
+    public ResponseEntity<List<ProjectMemberDto>> getMembers(@PathVariable Long id) {
+        return ResponseEntity.ok(userService.findProjectMembers(id));
     }
 }
