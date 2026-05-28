@@ -1,6 +1,5 @@
-package ru.rabtra.devlogapi.dto.request;
+package ru.rabtra.devlogcommon.dto.response;
 
-import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -10,8 +9,8 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class ProjectRequest {
-
-    @NotBlank(message = "Project name cannot be empty.")
+public class UserResponse {
+    private Long id;
+    private Long telegramId;
     private String name;
 }

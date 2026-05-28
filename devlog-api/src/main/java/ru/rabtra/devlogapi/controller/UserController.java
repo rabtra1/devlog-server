@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import ru.rabtra.devlogapi.dto.response.UserResponse;
+import ru.rabtra.devlogcommon.dto.response.UserResponse;
 import ru.rabtra.devlogapi.service.ProjectService;
 import ru.rabtra.devlogapi.service.UserService;
 import ru.rabtra.devlogcommon.dto.UserProjectDto;

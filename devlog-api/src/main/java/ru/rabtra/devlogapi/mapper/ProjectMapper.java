@@ -1,8 +1,8 @@
 package ru.rabtra.devlogapi.mapper;
 
 import org.springframework.stereotype.Component;
-import ru.rabtra.devlogapi.dto.request.ProjectRequest;
-import ru.rabtra.devlogapi.dto.response.ProjectResponse;
+import ru.rabtra.devlogcommon.dto.request.ProjectRequest;
+import ru.rabtra.devlogcommon.dto.response.ProjectResponse;
 import ru.rabtra.devlogcommon.model.Project;
 
 @Component
