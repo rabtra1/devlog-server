@@ -4,14 +4,13 @@ import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ru.rabtra.devlogapi.dto.request.UserRequest;
-import ru.rabtra.devlogapi.dto.response.UserResponse;
+import ru.rabtra.devlogcommon.dto.request.UserRequest;
+import ru.rabtra.devlogcommon.dto.response.UserResponse;
 import ru.rabtra.devlogapi.mapper.UserMapper;
 import ru.rabtra.devlogcommon.dto.ProjectMemberDto;
 import ru.rabtra.devlogcommon.model.User;
-import ru.rabtra.devlogcommon.repository.UserRepository;
+import ru.rabtra.devlogapi.repository.UserRepository;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
