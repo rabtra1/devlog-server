@@ -12,6 +12,7 @@ import ru.rabtra.devlogcommon.dto.response.UserResponse;
 import ru.rabtra.devlogapi.service.ProjectService;
 import ru.rabtra.devlogapi.service.UserService;
 import ru.rabtra.devlogcommon.dto.ProjectMemberDto;
+import ru.rabtra.devlogcommon.model.Role;
 
 import java.util.List;
 
@@ -52,5 +53,10 @@ public class ProjectController {
     @GetMapping("/{id}/members")
     public ResponseEntity<List<ProjectMemberDto>> getMembers(@PathVariable Long id) {
         return ResponseEntity.ok(userService.findProjectMembers(id));
+    }
+
+    @GetMapping("/{id}/members/{telegramId}/role")
+    public ResponseEntity<Role> getRole(@PathVariable Long id, @PathVariable Long telegramId) {
+        return ResponseEntity.ok(projectService.getRoleByProjectIdAndTelegramId(id, telegramId));
     }
 }
