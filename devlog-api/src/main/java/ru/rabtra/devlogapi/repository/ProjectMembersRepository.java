@@ -1,10 +1,23 @@
 package ru.rabtra.devlogapi.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import ru.rabtra.devlogcommon.model.ProjectMembers;
 import ru.rabtra.devlogcommon.model.ProjectMembersKey;
+import ru.rabtra.devlogcommon.model.Role;
 
 @Repository
 public interface ProjectMembersRepository extends JpaRepository<ProjectMembers, ProjectMembersKey> {
+    @Query(
+            """
+            SELECT pm.role
+            FROM ProjectMembers pm
+            JOIN pm.user u
+            JOIN pm.project p
+            WHERE p.id = :projectId AND u.telegramId = :telegramId
+            """
+    )
+    Role getRoleByProjectIdAndTelegramId(@Param("projectId") Long projectId, @Param("telegramId") Long telegramId);
 }

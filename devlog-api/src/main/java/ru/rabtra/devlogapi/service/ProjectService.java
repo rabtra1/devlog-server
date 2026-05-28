@@ -92,4 +92,8 @@ public class ProjectService {
         return project.map(mapper::toResponse)
                 .orElseThrow(() -> new EntityNotFoundException("Project was not found: " +  projectId));
     }
+
+    public Role getRoleByProjectIdAndTelegramId(Long projectId, Long telegramId) {
+        return projectMembersRepository.getRoleByProjectIdAndTelegramId(projectId, telegramId);
+    }
 }
