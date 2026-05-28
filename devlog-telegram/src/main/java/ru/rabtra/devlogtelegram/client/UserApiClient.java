@@ -1,17 +1,21 @@
 package ru.rabtra.devlogtelegram.client;
 
-import org.springframework.beans.factory.annotation.Value;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
+import ru.rabtra.devlogcommon.dto.response.UserResponse;
 
+import java.util.Optional;
 
 @Component
+@RequiredArgsConstructor
 public class UserApiClient {
     private final RestClient restClient;
 
-    public UserApiClient(@Value("${api.base_url}") String baseUrl) {
-        this.restClient = RestClient.builder()
-                .baseUrl(baseUrl)
-                .build();
+    public Optional<UserResponse> findByTelegramId(Long telegramId) {
+        return Optional.ofNullable(restClient.get()
+                .uri("api/users/telegram/{telegram_id}", telegramId)
+                .retrieve()
+                .body(UserResponse.class));
     }
 }
