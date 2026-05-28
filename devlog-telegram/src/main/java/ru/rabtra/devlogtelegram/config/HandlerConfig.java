@@ -9,14 +9,8 @@ import ru.rabtra.devlogtelegram.enums.BotStatesEnum;
 import ru.rabtra.devlogtelegram.handler.callback.AcceptMemberHandler;
 import ru.rabtra.devlogtelegram.handler.callback.CallbackHandler;
 import ru.rabtra.devlogtelegram.handler.callback.RejectMemberHandler;
-import ru.rabtra.devlogtelegram.handler.command.CommandHandler;
-import ru.rabtra.devlogtelegram.handler.command.DevRoleHandler;
-import ru.rabtra.devlogtelegram.handler.command.LeadRoleHandler;
-import ru.rabtra.devlogtelegram.handler.command.StartCommandHandler;
-import ru.rabtra.devlogtelegram.handler.state.StateHandler;
-import ru.rabtra.devlogtelegram.handler.state.WaitingNameDevHandler;
-import ru.rabtra.devlogtelegram.handler.state.WaitingNameLeadHandler;
-import ru.rabtra.devlogtelegram.handler.state.WaitingTokenHandler;
+import ru.rabtra.devlogtelegram.handler.command.*;
+import ru.rabtra.devlogtelegram.handler.state.*;
 
 @Configuration
 public class HandlerConfig {
@@ -25,12 +19,14 @@ public class HandlerConfig {
     public Map<String, CommandHandler> commandHandlers(
         StartCommandHandler start,
         LeadRoleHandler lead,
-        DevRoleHandler dev
+        DevRoleHandler dev,
+        MenuCommandHandler menu
     ) {
         return Map.<String, CommandHandler>of(
             "/start", start,
             "Я тимлид", lead,
-            "Я разработчик", dev
+            "Я разработчик", dev,
+            "Главное меню", menu
         );
     }
 
@@ -38,12 +34,14 @@ public class HandlerConfig {
     public Map<BotStatesEnum, StateHandler> stateHandlers(
         WaitingNameLeadHandler nameLeadHandler,
         WaitingNameDevHandler nameDevHandler,
-        WaitingTokenHandler tokenHandler
+        WaitingTokenHandler tokenHandler,
+        WaitingProjectNameHandler projectNameHandler
     ) {
         return Map.<BotStatesEnum, StateHandler>of(
             BotStatesEnum.WAITING_FOR_NAME_LEAD, nameLeadHandler,
             BotStatesEnum.WAITING_FOR_NAME_DEV, nameDevHandler,
-            BotStatesEnum.WAITING_FOR_PROJECT_TOKEN, tokenHandler
+            BotStatesEnum.WAITING_FOR_PROJECT_TOKEN, tokenHandler,
+            BotStatesEnum.WAITING_FOR_PROJECT_NAME, projectNameHandler
         );
     }
 

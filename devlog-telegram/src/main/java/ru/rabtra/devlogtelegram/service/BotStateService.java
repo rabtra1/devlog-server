@@ -18,6 +18,14 @@ public class BotStateService {
         this.redisTemplate = redisTemplate;
     }
 
+    public void setTempData(Long chatId, String key, String value) {
+        redisTemplate.opsForValue().set("temp:" + chatId + ":" + key, value);
+    }
+
+    public String getTempData(Long chatId, String key) {
+        return redisTemplate.opsForValue().get("temp:" + chatId + ":" + key);
+    }
+
     public void setState(Long chatId, BotStatesEnum state) {
         redisTemplate.opsForValue().set(KEY_PREFIX + chatId, state.name(), Duration.ofMinutes(TTL_MINS));
     }
