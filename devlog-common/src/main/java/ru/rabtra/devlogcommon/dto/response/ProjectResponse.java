@@ -1,4 +1,4 @@
-package ru.rabtra.devlogapi.dto.response;
+package ru.rabtra.devlogcommon.dto.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

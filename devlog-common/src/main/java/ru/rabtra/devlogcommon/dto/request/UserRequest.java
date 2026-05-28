@@ -1,4 +1,4 @@
-package ru.rabtra.devlogapi.dto.request;
+package ru.rabtra.devlogcommon.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

@@ -1,20 +1,19 @@
-package ru.rabtra.devlogapi.dto.request;
+package ru.rabtra.devlogcommon.dto.request;
 
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
-import java.time.LocalDate;
+import ru.rabtra.devlogcommon.model.Role;
 
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class DailyReportRequest {
+public class ProjectMembersRequest {
+
     @NotNull(message = "Project ID cannot be null.")
     @Positive(message = "Project ID must be positive.")
     private Long projectId;
@@ -23,9 +22,7 @@ public class DailyReportRequest {
     @Positive(message = "User ID must be positive.")
     private Long userId;
 
-    @NotNull(message = "Date cannot be null.")
-    private LocalDate date;
+    @NotNull(message = "Role cannot be null.")
+    private Role role;
 
-    @NotBlank(message = "Report cannot be empty.")
-    private String report;
 }

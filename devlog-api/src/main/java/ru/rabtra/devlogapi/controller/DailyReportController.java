@@ -5,8 +5,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import ru.rabtra.devlogapi.dto.request.DailyReportRequest;
-import ru.rabtra.devlogapi.dto.response.DailyReportResponse;
+import ru.rabtra.devlogcommon.dto.request.DailyReportRequest;
+import ru.rabtra.devlogcommon.dto.response.DailyReportResponse;
 import ru.rabtra.devlogapi.service.DailyReportService;
 
 import java.time.LocalDate;
