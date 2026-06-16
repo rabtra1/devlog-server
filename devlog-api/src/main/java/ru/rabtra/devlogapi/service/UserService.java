@@ -27,6 +27,14 @@ public class UserService {
                 .orElseThrow(() -> new EntityNotFoundException("User not found: " + id));
     }
 
+    @Transactional
+    public User findOrCreate(UserRequest userRequest) {
+        return userRepository.findByTelegramId(userRequest.getTelegramId())
+                .orElseGet(
+                        () -> userRepository.save(userMapper.toEntity(userRequest))
+                );
+    }
+
     public UserResponse findByTelegramId(Long telegramId) {
         Optional<User> user = userRepository.findByTelegramId(telegramId);
         return user.map(userMapper::toResponse)
