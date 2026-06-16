@@ -25,7 +25,7 @@ import java.util.UUID;
 @Transactional(readOnly = true)
 public class ProjectService {
     private final ProjectRepository projectRepository;
-    private final UserRepository userRepository;
+    private final UserService userService;
     private final ProjectMembersRepository projectMembersRepository;
     private final ProjectMapper mapper;
     private final UserMapper userMapper;
@@ -37,7 +37,7 @@ public class ProjectService {
     @Transactional
     public ProjectResponse save(ProjectRequest projectRequest, UserRequest userRequest) {
         Project project = insertProject(projectRequest);
-        User user = userRepository.save(userMapper.toEntity(userRequest));
+        User user = userService.findOrCreate(userRequest);
 
         ProjectMembers projectMembers = ProjectMembers.builder()
                 .id(new ProjectMembersKey(project.getId(), user.getId()))
@@ -62,7 +62,7 @@ public class ProjectService {
 
     @Transactional
     public UserResponse addDeveloper(UserRequest userRequest, Long projectId) {
-        User user = userRepository.save(userMapper.toEntity(userRequest));
+        User user = userService.findOrCreate(userRequest);
         ProjectMembers projectMember = ProjectMembers.builder()
                 .id(new ProjectMembersKey(projectId, user.getId()))
                 .project(findProject(projectId))
