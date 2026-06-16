@@ -23,7 +23,7 @@ public class WaitingNameLeadHandler implements StateHandler {
     @Override
     public void handle(Message message) {
         Long chatId = message.getChatId();
-        botStateService.setTempData(chatId, "name", message.getText());
+        botStateService.setTempData(chatId, "name", message.getText(), 5);
         botStateService.setState(chatId, BotStatesEnum.WAITING_FOR_PROJECT_NAME);
         telegramClient.execute(
                 SendMessage.builder()

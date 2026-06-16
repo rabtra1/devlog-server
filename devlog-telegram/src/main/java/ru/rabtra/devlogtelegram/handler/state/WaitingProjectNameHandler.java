@@ -11,6 +11,7 @@ import org.telegram.telegrambots.meta.generics.TelegramClient;
 import ru.rabtra.devlogcommon.dto.request.CreateProjectRequest;
 import ru.rabtra.devlogcommon.dto.request.ProjectRequest;
 import ru.rabtra.devlogcommon.dto.request.UserRequest;
+import ru.rabtra.devlogcommon.dto.response.ProjectResponse;
 import ru.rabtra.devlogtelegram.client.ProjectApiClient;
 import ru.rabtra.devlogtelegram.enums.BotStatesEnum;
 import ru.rabtra.devlogtelegram.service.BotStateService;
@@ -31,6 +32,17 @@ public class WaitingProjectNameHandler implements StateHandler {
         Long leadTelegramId = message.getFrom().getId();
         String projectName = message.getText();
 
+        System.out.println("=== PROJECT CREATION ===");
+        System.out.println("leadName: '" + leadName + "'");
+        System.out.println("leadTelegramId: " + leadTelegramId);
+        System.out.println("projectName: '" + projectName + "'");
+
+        if (leadName == null) {
+            System.out.println("!!! WARNING: leadName is NULL !!!");
+            // Можно запросить имя заново или использовать дефолт
+            leadName = "Пользователь";
+        }
+
         ProjectRequest projectRequest = ProjectRequest.builder()
                 .name(projectName)
                 .build();
@@ -39,7 +51,9 @@ public class WaitingProjectNameHandler implements StateHandler {
                 .name(leadName)
                 .build();
 
-        projectApiClient.createProject(new CreateProjectRequest(projectRequest, userRequest));
+        ProjectResponse project = projectApiClient.createProject(new CreateProjectRequest(projectRequest, userRequest));
+        System.out.println(project);
+        botStateService.deleteTempData(chatId, "name");
         botStateService.setState(chatId, BotStatesEnum.DEFAULT);
 
         telegramClient.execute(

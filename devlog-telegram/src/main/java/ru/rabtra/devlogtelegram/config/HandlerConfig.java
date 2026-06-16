@@ -6,9 +6,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import ru.rabtra.devlogtelegram.enums.BotStatesEnum;
-import ru.rabtra.devlogtelegram.handler.callback.AcceptMemberHandler;
-import ru.rabtra.devlogtelegram.handler.callback.CallbackHandler;
-import ru.rabtra.devlogtelegram.handler.callback.RejectMemberHandler;
+import ru.rabtra.devlogtelegram.handler.callback.*;
 import ru.rabtra.devlogtelegram.handler.command.*;
 import ru.rabtra.devlogtelegram.handler.state.*;
 
@@ -20,13 +18,15 @@ public class HandlerConfig {
         StartCommandHandler start,
         LeadRoleHandler lead,
         DevRoleHandler dev,
-        MenuCommandHandler menu
+        MenuCommandHandler menu,
+        ProjectTokenHandler token
     ) {
         return Map.<String, CommandHandler>of(
             "/start", start,
             "Я тимлид", lead,
             "Я разработчик", dev,
-            "Главное меню", menu
+            "Главное меню", menu,
+            "Уникальный токен", token
         );
     }
 
@@ -48,11 +48,15 @@ public class HandlerConfig {
     @Bean
     public Map<String, CallbackHandler> callbackHandlers(
             AcceptMemberHandler accept,
-            RejectMemberHandler reject
+            RejectMemberHandler reject,
+            SelectProjectHandler selectProject,
+            CreateProjectHandler createProject
     ) {
         return Map.of(
             "accept_member", accept,
-            "reject_member", reject
+            "reject_member", reject,
+            "select_project", selectProject,
+            "create_project", createProject
         );
     }
     
