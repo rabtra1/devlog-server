@@ -19,14 +19,18 @@ public class HandlerConfig {
         LeadRoleHandler lead,
         DevRoleHandler dev,
         MenuCommandHandler menu,
-        ProjectTokenHandler token
+        ProjectTokenHandler token,
+        ProjectMembersHandler members,
+        ReportsCommandHandler reports
     ) {
         return Map.<String, CommandHandler>of(
             "/start", start,
             "Я тимлид", lead,
             "Я разработчик", dev,
             "Главное меню", menu,
-            "Уникальный токен", token
+            "Уникальный токен", token,
+            "Участники", members,
+            "Отчеты", reports
         );
     }
 
@@ -50,13 +54,15 @@ public class HandlerConfig {
             AcceptMemberHandler accept,
             RejectMemberHandler reject,
             SelectProjectHandler selectProject,
-            CreateProjectHandler createProject
+            CreateProjectHandler createProject,
+            ReportsCallbackHandler reports
     ) {
         return Map.of(
             "accept_member", accept,
             "reject_member", reject,
             "select_project", selectProject,
-            "create_project", createProject
+            "create_project", createProject,
+            "reports", reports
         );
     }
     

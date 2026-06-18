@@ -1,12 +1,18 @@
 package ru.rabtra.devlogtelegram.client;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.client.RestClient;
+import ru.rabtra.devlogcommon.dto.ProjectMemberDto;
 import ru.rabtra.devlogcommon.dto.request.CreateProjectRequest;
 import ru.rabtra.devlogcommon.dto.response.ProjectResponse;
 import ru.rabtra.devlogcommon.model.Role;
 
+import java.util.List;
 import java.util.Optional;
 
 @Component
@@ -35,5 +41,12 @@ public class ProjectApiClient {
                 .uri("/api/projects/{id}", projectId)
                 .retrieve()
                 .body(ProjectResponse.class));
+    }
+
+    public List<ProjectMemberDto> getProjectMembers(Long projectId) {
+        return restClient.get()
+                .uri("/api/projects/{id}/members", projectId)
+                .retrieve()
+                .body(new ParameterizedTypeReference<>(){});
     }
 }
