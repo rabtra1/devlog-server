@@ -28,6 +28,11 @@ public class DailyReportController {
 
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<DailyReportResponse> get(@PathVariable Long id) {
+        return ResponseEntity.ok(dailyReportService.findById(id));
+    }
+
     @GetMapping("/projects/{id}")
     public ResponseEntity<List<DailyReportResponse>> getByProjectId(@PathVariable Long id) {
         return ResponseEntity.ok(dailyReportService.findAllByProjectId(id));

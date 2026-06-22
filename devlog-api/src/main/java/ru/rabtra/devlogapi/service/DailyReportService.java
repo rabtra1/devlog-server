@@ -57,6 +57,12 @@ public class DailyReportService {
                 .toList();
     }
 
+    public DailyReportResponse findById(Long id) {
+        return reportRepository.findById(id)
+                .map(mapper::toResponse)
+                .orElseThrow(() -> new EntityNotFoundException("Report not found: " + id));
+    }
+
     public List<DailyReportResponse> findAllByProjectId(Long projectId) {
         return getResponseList(reportRepository.findAllByProjectId(projectId));
     }
