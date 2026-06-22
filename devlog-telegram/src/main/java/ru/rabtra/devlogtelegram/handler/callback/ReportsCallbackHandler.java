@@ -35,6 +35,16 @@ public class ReportsCallbackHandler implements CallbackHandler {
             return;
         }
         List<DailyReportResponse> reports = reportApiClient.getByUserId(userId);
+
+        if (reports.isEmpty()) {
+            client.execute(
+                    SendMessage.builder()
+                            .chatId(chatId)
+                            .text("Для данного пользователя отчетов не найтено!")
+                            .build()
+            );
+        }
+
         List<InlineKeyboardRow> rows = new ArrayList<>();
         InlineKeyboardRow row = new InlineKeyboardRow();
         int counter = 0;
