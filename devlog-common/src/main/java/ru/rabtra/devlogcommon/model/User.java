@@ -30,6 +30,9 @@ public class User {
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
+    @Column(name = "telegram_chat_id")
+    private Long telegramChatId;
+
     @OneToMany(mappedBy = "user")
     private Set<ProjectMembers>  projectMembers;
 
