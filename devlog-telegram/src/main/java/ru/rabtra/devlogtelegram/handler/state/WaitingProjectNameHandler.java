@@ -31,24 +31,13 @@ public class WaitingProjectNameHandler implements StateHandler {
         String leadName = botStateService.getTempData(chatId, "name");
         Long leadTelegramId = message.getFrom().getId();
         String projectName = message.getText();
-
-        System.out.println("=== PROJECT CREATION ===");
-        System.out.println("leadName: '" + leadName + "'");
-        System.out.println("leadTelegramId: " + leadTelegramId);
-        System.out.println("projectName: '" + projectName + "'");
-
-        if (leadName == null) {
-            System.out.println("!!! WARNING: leadName is NULL !!!");
-            // Можно запросить имя заново или использовать дефолт
-            leadName = "Пользователь";
-        }
-
         ProjectRequest projectRequest = ProjectRequest.builder()
                 .name(projectName)
                 .build();
         UserRequest userRequest = UserRequest.builder()
                 .telegramId(leadTelegramId)
                 .name(leadName)
+                .telegramChatId(chatId)
                 .build();
 
         ProjectResponse project = projectApiClient.createProject(new CreateProjectRequest(projectRequest, userRequest));
