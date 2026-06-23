@@ -51,7 +51,7 @@ public class ReportsCallbackHandler implements CallbackHandler {
         for (var report : reports) {
             InlineKeyboardButton button = InlineKeyboardButton.builder()
                     .text(report.getDate().toString())
-                    .callbackData("report:" + report.getId())
+                    .callbackData("userReport:" + report.getId())
                     .build();
             row.add(button);
             if (++counter == 4) {

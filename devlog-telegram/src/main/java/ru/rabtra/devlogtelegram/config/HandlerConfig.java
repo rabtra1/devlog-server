@@ -55,14 +55,16 @@ public class HandlerConfig {
             RejectMemberHandler reject,
             SelectProjectHandler selectProject,
             CreateProjectHandler createProject,
-            ReportsCallbackHandler reports
+            ReportsCallbackHandler reports,
+            UserReportCallbackHandler userReport
     ) {
         return Map.of(
             "accept_member", accept,
             "reject_member", reject,
             "select_project", selectProject,
             "create_project", createProject,
-            "reports", reports
+            "reports", reports,
+            "userReport", userReport
         );
     }
     
