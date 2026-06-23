@@ -40,6 +40,11 @@ public class ProjectController {
                 .body(projectService.addDeveloper(request, id));
     }
 
+    @DeleteMapping("/{id}/members/{userId}")
+    public ResponseEntity<Boolean> kickMember(@PathVariable Long id, @PathVariable Long userId) {
+        return ResponseEntity.ok(projectService.kickMember(id, userId));
+    }
+
     @GetMapping
     public ResponseEntity<List<ProjectResponse>> getProjects() {
         return ResponseEntity.ok(projectService.findAll());

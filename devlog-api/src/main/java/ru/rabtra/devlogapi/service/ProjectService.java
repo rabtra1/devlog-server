@@ -74,6 +74,11 @@ public class ProjectService {
         return userMapper.toResponse(user);
     }
 
+    @Transactional
+    public boolean kickMember(Long projectId, Long userId) {
+        return projectMembersRepository.kickMember(projectId, userId) > 0;
+    }
+
     private Project insertProject(ProjectRequest projectRequest) {
         Project entity = mapper.toEntity(projectRequest);
         entity.setToken(UUID.randomUUID().toString());
