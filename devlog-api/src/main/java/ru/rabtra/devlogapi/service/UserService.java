@@ -46,8 +46,8 @@ public class UserService {
     }
 
     @Transactional
-    public void deleteById(Long id) {
-        userRepository.deleteById(id);
+    public boolean deleteById(Long id) {
+        return userRepository.deleteUserById(id) > 0;
     }
 
     public List<UserResponse> findAll() {
@@ -57,12 +57,14 @@ public class UserService {
                 .toList();
     }
 
+    // на будущее
     @Transactional
     public UserResponse update(Long id, UserRequest userRequest) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("User not found: " + id));
         user.setName(userRequest.getName());
         user.setTelegramId(userRequest.getTelegramId());
+        user.setTelegramChatId(userRequest.getTelegramChatId());
         return userMapper.toResponse(userRepository.save(user));
     }
 }
