@@ -31,6 +31,7 @@ public class UserReportCallbackHandler implements CallbackHandler {
             return;
         }
 
+        //TODO: СДЕЛАТЬ ТАК ЧТОБЫ НЕ ВЫБРАСЫВАЛОСЬ ИСКЛЮЧЕНИЕ, А ОТПРАЛЯЛОСЬ СООБЩЕНИЕ ПОЛЬЗОВАТЕЛЮ
         DailyReportResponse userReport = dailyReportApiClient.getByReportId(reportId)
                 .orElseThrow(() -> new EntityNotFoundException("Report not found"));
 
