@@ -21,4 +21,6 @@ public class UserRequest {
     @Size(max = 64, message = "Name must be less than 64 characters")
     private String name;
 
+    @NotNull(message = "Telegram Chat ID cannot be null")
+    private Long telegramChatId;
 }

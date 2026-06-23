@@ -14,4 +14,5 @@ public class UserResponse {
     private Long id;
     private Long telegramId;
     private String name;
+    private Long telegramChatId;
 }

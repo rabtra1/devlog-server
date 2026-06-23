@@ -13,6 +13,7 @@ public class UserMapper {
                 .id(user.getId())
                 .name(user.getName())
                 .telegramId(user.getTelegramId())
+                .telegramChatId(user.getTelegramChatId())
                 .build();
     }
 
@@ -20,6 +21,7 @@ public class UserMapper {
         return User.builder()
                 .telegramId(userRequest.getTelegramId())
                 .name(userRequest.getName())
+                .telegramChatId(userRequest.getTelegramChatId())
                 .build();
     }
 
