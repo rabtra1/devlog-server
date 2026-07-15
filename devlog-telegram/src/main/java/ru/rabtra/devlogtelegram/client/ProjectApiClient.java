@@ -29,6 +29,13 @@ public class ProjectApiClient {
                 .body(ProjectResponse.class);
     }
 
+    public Boolean kickDeveloper(Long projectId, Long userId) {
+        return restClient.delete()
+                .uri("/api/projects/{projectId}/members/{userId}", projectId, userId)
+                .retrieve()
+                .body(Boolean.class);
+    }
+
     public Role getRole(Long projectId, Long telegramId) {
         return restClient.get()
                 .uri("/api/projects/{id}/members/{telegramId}/role", projectId, telegramId)

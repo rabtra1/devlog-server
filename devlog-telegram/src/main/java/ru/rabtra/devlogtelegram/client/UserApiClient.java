@@ -34,4 +34,11 @@ public class UserApiClient {
                 .body(new ParameterizedTypeReference<>() {
                 });
     }
+
+    public Optional<UserResponse> findByUserId(Long userId) {
+        return restClient.get()
+                .uri("api/users/{id}", userId)
+                .retrieve()
+                .body(new ParameterizedTypeReference<>() {});
+    }
 }

@@ -27,7 +27,7 @@ public class ReportsCallbackHandler implements CallbackHandler {
     public void handle(CallbackQuery callback) {
         Long chatId = callback.getMessage().getChatId();
         String data = callback.getData();
-        Long userId;
+        long userId;
         try {
             userId = Long.parseLong(data.substring(data.indexOf(":") + 1));
         } catch (NumberFormatException e) {
@@ -40,7 +40,7 @@ public class ReportsCallbackHandler implements CallbackHandler {
             client.execute(
                     SendMessage.builder()
                             .chatId(chatId)
-                            .text("Для данного пользователя отчетов не найтено!")
+                            .text("Для данного пользователя отчетов не найдено!")
                             .build()
             );
         }
