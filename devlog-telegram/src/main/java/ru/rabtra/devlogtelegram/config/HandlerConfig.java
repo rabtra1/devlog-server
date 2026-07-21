@@ -1,14 +1,18 @@
 package ru.rabtra.devlogtelegram.config;
 
-import java.util.Map;
-
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
 import ru.rabtra.devlogtelegram.enums.BotStatesEnum;
 import ru.rabtra.devlogtelegram.handler.callback.*;
+import ru.rabtra.devlogtelegram.handler.callback.kickMemberCallback.BackToMembersCallbackHandler;
+import ru.rabtra.devlogtelegram.handler.callback.kickMemberCallback.KickMemberCallbackHandler;
+import ru.rabtra.devlogtelegram.handler.callback.kickMemberCallback.MemberCallbackHandler;
+import ru.rabtra.devlogtelegram.handler.callback.reportCallback.ReportsCallbackHandler;
+import ru.rabtra.devlogtelegram.handler.callback.reportCallback.UserReportCallbackHandler;
 import ru.rabtra.devlogtelegram.handler.command.*;
 import ru.rabtra.devlogtelegram.handler.state.*;
+
+import java.util.Map;
 
 @Configuration
 public class HandlerConfig {
@@ -18,19 +22,19 @@ public class HandlerConfig {
         StartCommandHandler start,
         LeadRoleHandler lead,
         DevRoleHandler dev,
-        MenuCommandHandler menu,
         ProjectTokenHandler token,
         ProjectMembersHandler members,
-        ReportsCommandHandler reports
+        ReportsCommandHandler reports,
+        BackToStartMenu backToStartMenu
     ) {
-        return Map.<String, CommandHandler>of(
+        return Map.of(
             "/start", start,
             "Я тимлид", lead,
             "Я разработчик", dev,
-            "Главное меню", menu,
             "Уникальный токен", token,
             "Участники", members,
-            "Отчеты", reports
+            "Отчеты", reports,
+            "Назад к выбору проекта", backToStartMenu
         );
     }
 
@@ -41,7 +45,7 @@ public class HandlerConfig {
         WaitingTokenHandler tokenHandler,
         WaitingProjectNameHandler projectNameHandler
     ) {
-        return Map.<BotStatesEnum, StateHandler>of(
+        return Map.of(
             BotStatesEnum.WAITING_FOR_NAME_LEAD, nameLeadHandler,
             BotStatesEnum.WAITING_FOR_NAME_DEV, nameDevHandler,
             BotStatesEnum.WAITING_FOR_PROJECT_TOKEN, tokenHandler,
@@ -56,7 +60,10 @@ public class HandlerConfig {
             SelectProjectHandler selectProject,
             CreateProjectHandler createProject,
             ReportsCallbackHandler reports,
-            UserReportCallbackHandler userReport
+            UserReportCallbackHandler userReport,
+            MemberCallbackHandler member,
+            KickMemberCallbackHandler kickMember,
+            BackToMembersCallbackHandler backToMembers
     ) {
         return Map.of(
             "accept_member", accept,
@@ -64,7 +71,10 @@ public class HandlerConfig {
             "select_project", selectProject,
             "create_project", createProject,
             "reports", reports,
-            "userReport", userReport
+            "userReport", userReport,
+            "member", member,
+            "kick_member", kickMember,
+            "back_to_members", backToMembers
         );
     }
     

@@ -2,11 +2,13 @@ package ru.rabtra.devlogtelegram.client;
 
 import com.google.genai.Client;
 import com.google.genai.types.GenerateContentResponse;
+import jakarta.annotation.PostConstruct;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-import jakarta.annotation.PostConstruct;
 
 @Component
+@Slf4j
 public class AiClient {
 
     @Value("${ai.api.key}")
@@ -37,8 +39,8 @@ public class AiClient {
 
             return response.text();
         } catch (Exception e) {
-            System.err.println("Ошибка API Gemini: " + e.getMessage());
-            throw new RuntimeException("Не удалось сгенерировать ответ от ИИ", e);
+            log.error("Gemini API error: {}", e.getMessage(), e);
+            return "Не удалось сгенерировать отчет от ИИ";
         }
     }
 

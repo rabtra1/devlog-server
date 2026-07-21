@@ -36,9 +36,13 @@ public class UserApiClient {
     }
 
     public Optional<UserResponse> findByUserId(Long userId) {
-        return restClient.get()
-                .uri("api/users/{id}", userId)
-                .retrieve()
-                .body(new ParameterizedTypeReference<>() {});
+        try {
+            return Optional.ofNullable(restClient.get()
+                    .uri("api/users/{id}", userId)
+                    .retrieve()
+                    .body(new ParameterizedTypeReference<>() {}));
+        } catch (HttpClientErrorException.NotFound e) {
+            return Optional.empty();
+        }
     }
 }

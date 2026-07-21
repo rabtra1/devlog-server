@@ -1,12 +1,13 @@
 package ru.rabtra.devlogtelegram.client;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientException;
 import ru.rabtra.devlogcommon.dto.ProjectMemberDto;
 import ru.rabtra.devlogcommon.dto.request.CreateProjectRequest;
 import ru.rabtra.devlogcommon.dto.response.ProjectResponse;
@@ -17,16 +18,21 @@ import java.util.Optional;
 
 @Component
 @RequiredArgsConstructor
+@Slf4j
 public class ProjectApiClient {
     private final RestClient restClient;
 
-    public ProjectResponse createProject(CreateProjectRequest createProjectRequest) {
-        System.out.println("Sending to /api/projects: {}" + createProjectRequest);
-        return restClient.post()
-                .uri("/api/projects")
-                .body(createProjectRequest)
-                .retrieve()
-                .body(ProjectResponse.class);
+    public ResponseEntity<ProjectResponse> createProject(CreateProjectRequest createProjectRequest) {
+        try {
+            return restClient.post()
+                    .uri("/api/projects")
+                    .body(createProjectRequest)
+                    .retrieve()
+                    .toEntity(ProjectResponse.class);
+        } catch(RestClientException ex) {
+            log.error("Error calling createProject API: {}", ex.getMessage());
+            return ResponseEntity.status(503).build();
+        }
     }
 
     public Boolean kickDeveloper(Long projectId, Long userId) {
@@ -44,10 +50,14 @@ public class ProjectApiClient {
     }
 
     public Optional<ProjectResponse> getProject(Long projectId) {
-        return Optional.ofNullable(restClient.get()
-                .uri("/api/projects/{id}", projectId)
-                .retrieve()
-                .body(ProjectResponse.class));
+        try {
+            return Optional.ofNullable(restClient.get()
+                    .uri("/api/projects/{id}", projectId)
+                    .retrieve()
+                    .body(ProjectResponse.class));
+        } catch (HttpClientErrorException.NotFound e) {
+            return Optional.empty();
+        }
     }
 
     public List<ProjectMemberDto> getProjectMembers(Long projectId) {
