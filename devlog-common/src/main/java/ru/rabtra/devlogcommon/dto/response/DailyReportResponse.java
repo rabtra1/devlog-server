@@ -16,4 +16,5 @@ public class DailyReportResponse {
     private Long userId;
     private LocalDate date;
     private String report;
+    private String aiGeneratedReport;
 }

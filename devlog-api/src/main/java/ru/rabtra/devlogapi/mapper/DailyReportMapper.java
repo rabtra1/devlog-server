@@ -13,6 +13,7 @@ public class DailyReportMapper {
                 .userId(dailyReport.getUser().getId())
                 .date(dailyReport.getDate())
                 .report(dailyReport.getReport())
+                .aiGeneratedReport(dailyReport.getAiGeneratedReport())
                 .build();
     }
 }

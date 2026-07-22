@@ -1,5 +1,6 @@
 package ru.rabtra.devlogapi.controller;
 
+import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -26,6 +27,27 @@ public class DailyReportController {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(dailyReportService.save(dailyReportRequest));
 
+    }
+
+    @PostMapping("/{id}/ai")
+    public ResponseEntity<DailyReportResponse> generateAiReport(@PathVariable Long id) {
+        try {
+            DailyReportResponse response = dailyReportService.generateOrGetAiReport(id);
+            if (response == null) {
+                return ResponseEntity.status(503).build();
+            }
+
+            if (response.getAiGeneratedReport() == null) {
+                return ResponseEntity.status(503).body(response);
+            }
+
+            return ResponseEntity.ok(response);
+
+        } catch (EntityNotFoundException e) {
+            return ResponseEntity.notFound().build();
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().build();
+        }
     }
 
     @GetMapping("/{id}")

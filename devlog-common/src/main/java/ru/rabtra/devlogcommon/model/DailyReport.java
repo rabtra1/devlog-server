@@ -30,4 +30,7 @@ public class DailyReport {
     @JdbcTypeCode(SqlTypes.JSON)
     @Column
     private String report;
+
+    @Column(name = "ai_generated_report")
+    private String aiGeneratedReport;
 }

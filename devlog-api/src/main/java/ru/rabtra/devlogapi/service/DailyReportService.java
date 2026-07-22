@@ -2,8 +2,10 @@ package ru.rabtra.devlogapi.service;
 
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import ru.rabtra.devlogcommon.dto.DailyReportDto;
 import ru.rabtra.devlogcommon.dto.request.DailyReportRequest;
 import ru.rabtra.devlogcommon.dto.response.DailyReportResponse;
 import ru.rabtra.devlogapi.mapper.DailyReportMapper;
@@ -20,12 +22,14 @@ import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 @Transactional(readOnly = true)
 public class DailyReportService {
 
     private final ReportRepository reportRepository;
     private final UserRepository userRepository;
     private final ProjectRepository projectRepository;
+    private final AiReportService aiReportService;
     private final DailyReportMapper mapper;
 
     @Transactional
@@ -47,6 +51,24 @@ public class DailyReportService {
         dailyReport.setDate(request.getDate());
         dailyReport.setReport(request.getReport());
 
+        return mapper.toResponse(reportRepository.save(dailyReport));
+    }
+
+    @Transactional
+    public DailyReportResponse generateOrGetAiReport(Long reportId) {
+        DailyReport dailyReport = reportRepository.findById(reportId)
+                .orElseThrow(() -> new EntityNotFoundException("Could not find report"));
+        if (dailyReport.getAiGeneratedReport() != null) {
+            return mapper.toResponse(dailyReport);
+        }
+
+        String aiReport = aiReportService.generateReport(dailyReport.getReport());
+        if (aiReport == null) {
+            log.warn("AI generation failed for report {}", reportId);
+            return mapper.toResponse(dailyReport);
+        }
+
+        dailyReport.setAiGeneratedReport(aiReport);
         return mapper.toResponse(reportRepository.save(dailyReport));
     }
 
