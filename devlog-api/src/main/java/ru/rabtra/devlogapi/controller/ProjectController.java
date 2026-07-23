@@ -5,13 +5,13 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import ru.rabtra.devlogapi.service.ProjectService;
+import ru.rabtra.devlogapi.service.UserService;
+import ru.rabtra.devlogcommon.dto.ProjectMemberDto;
 import ru.rabtra.devlogcommon.dto.request.CreateProjectRequest;
 import ru.rabtra.devlogcommon.dto.request.UserRequest;
 import ru.rabtra.devlogcommon.dto.response.ProjectResponse;
 import ru.rabtra.devlogcommon.dto.response.UserResponse;
-import ru.rabtra.devlogapi.service.ProjectService;
-import ru.rabtra.devlogapi.service.UserService;
-import ru.rabtra.devlogcommon.dto.ProjectMemberDto;
 import ru.rabtra.devlogcommon.model.Role;
 
 import java.util.List;
@@ -41,8 +41,9 @@ public class ProjectController {
     }
 
     @DeleteMapping("/{id}/members/{userId}")
-    public ResponseEntity<Boolean> kickMember(@PathVariable Long id, @PathVariable Long userId) {
-        return ResponseEntity.ok(projectService.kickMember(id, userId));
+    public ResponseEntity<Void> kickMember(@PathVariable Long id, @PathVariable Long userId) {
+        projectService.kickMember(id, userId);
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping

@@ -3,10 +3,10 @@ package ru.rabtra.devlogapi.controller;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import ru.rabtra.devlogcommon.dto.response.UserResponse;
 import ru.rabtra.devlogapi.service.ProjectService;
 import ru.rabtra.devlogapi.service.UserService;
 import ru.rabtra.devlogcommon.dto.UserProjectDto;
+import ru.rabtra.devlogcommon.dto.response.UserResponse;
 
 import java.util.List;
 
@@ -39,8 +39,8 @@ public class UserController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Boolean> deleteUser(@PathVariable Long id) {
-        boolean res = userService.deleteById(id);
-        return ResponseEntity.ok(res);
+    public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
+        userService.deleteById(id);
+        return ResponseEntity.noContent().build();
     }
 }
