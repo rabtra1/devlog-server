@@ -24,4 +24,9 @@ public class GeminiReportServiceImpl implements AiReportService {
             return null;
         }
     }
+
+    @Override
+    public String getName() {
+        return "gemini";
+    }
 }

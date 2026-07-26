@@ -32,4 +32,9 @@ public class GigaChatReportServiceImpl implements AiReportService {
             return null;
         }
     }
+
+    @Override
+    public String getName() {
+        return "gigachat";
+    }
 }

@@ -2,13 +2,13 @@ package ru.rabtra.devlogapi.service.impl;
 
 import jakarta.persistence.EntityNotFoundException;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.rabtra.devlogapi.mapper.DailyReportMapper;
 import ru.rabtra.devlogapi.repository.ProjectRepository;
 import ru.rabtra.devlogapi.repository.ReportRepository;
 import ru.rabtra.devlogapi.repository.UserRepository;
+import ru.rabtra.devlogapi.service.AiAgentDispatcher;
 import ru.rabtra.devlogapi.service.AiReportService;
 import ru.rabtra.devlogapi.service.DailyReportService;
 import ru.rabtra.devlogcommon.dto.request.DailyReportRequest;
@@ -28,18 +28,18 @@ public class DailyReportServiceImpl implements DailyReportService {
     private final ReportRepository reportRepository;
     private final UserRepository userRepository;
     private final ProjectRepository projectRepository;
-    private final AiReportService aiReportService;
+    private final AiAgentDispatcher aiAgentDispatcher;
     private final DailyReportMapper mapper;
 
     public DailyReportServiceImpl(ReportRepository reportRepository,
                                   UserRepository userRepository,
                                   ProjectRepository projectRepository,
-                                  @Qualifier(value = "gemini_bean") AiReportService aiReportService,
+                                  AiAgentDispatcher aiAgentDispatcher,
                                   DailyReportMapper mapper) {
         this.reportRepository = reportRepository;
         this.userRepository = userRepository;
         this.projectRepository = projectRepository;
-        this.aiReportService = aiReportService;
+        this.aiAgentDispatcher = aiAgentDispatcher;
         this.mapper = mapper;
     }
 
@@ -70,13 +70,14 @@ public class DailyReportServiceImpl implements DailyReportService {
     }
 
     @Transactional
-    public DailyReportResponse generateOrGetAiReport(Long reportId) {
+    public DailyReportResponse generateOrGetAiReport(Long reportId, String param) {
         DailyReport dailyReport = reportRepository.findById(reportId)
                 .orElseThrow(() -> new EntityNotFoundException("Could not find report"));
         if (dailyReport.getAiGeneratedReport() != null) {
             return mapper.toResponse(dailyReport);
         }
 
+        AiReportService aiReportService = aiAgentDispatcher.dispatch(param);
         String aiReport = aiReportService.generateReport(dailyReport.getReport());
         if (aiReport == null) {
             log.warn("AI generation failed for report {}", reportId);

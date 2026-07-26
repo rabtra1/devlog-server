@@ -11,10 +11,10 @@ import org.springframework.stereotype.Component;
 @Slf4j
 public class GeminiAiClient {
 
-    @Value("${ai.api.key}")
+    @Value("${ai.gemini.api.key}")
     private String apiKey;
 
-    @Value("${ai.model}")
+    @Value("${ai.gemini.model}")
     private String aiModel;
 
     private Client client;

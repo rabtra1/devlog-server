@@ -8,7 +8,7 @@ import java.util.List;
 
 public interface DailyReportService {
     DailyReportResponse save(DailyReportRequest request);
-    DailyReportResponse generateOrGetAiReport(Long reportId);
+    DailyReportResponse generateOrGetAiReport(Long reportId, String param);
     DailyReportResponse findById(Long id);
     List<DailyReportResponse> findAllByProjectId(Long projectId);
     List<DailyReportResponse> findAllByProjectIdAndDate(Long projectId, LocalDate date);

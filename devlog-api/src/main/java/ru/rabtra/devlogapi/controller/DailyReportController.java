@@ -29,8 +29,11 @@ public class DailyReportController {
     }
 
     @PostMapping("/{id}/ai")
-    public ResponseEntity<DailyReportResponse> generateAiReport(@PathVariable Long id) {
-        DailyReportResponse response = dailyReportService.generateOrGetAiReport(id);
+    public ResponseEntity<DailyReportResponse> generateAiReport(
+            @PathVariable Long id,
+            @RequestParam(value = "model", required = false) String model
+    ) {
+        DailyReportResponse response = dailyReportService.generateOrGetAiReport(id, model);
         if (response.getAiGeneratedReport() == null) {
             return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(response);
         }
