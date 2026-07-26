@@ -1,8 +1,8 @@
 package ru.rabtra.devlogapi.service.impl;
 
 import jakarta.persistence.EntityNotFoundException;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.rabtra.devlogapi.mapper.DailyReportMapper;
@@ -22,7 +22,6 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-@RequiredArgsConstructor
 @Slf4j
 @Transactional(readOnly = true)
 public class DailyReportServiceImpl implements DailyReportService {
@@ -31,6 +30,18 @@ public class DailyReportServiceImpl implements DailyReportService {
     private final ProjectRepository projectRepository;
     private final AiReportService aiReportService;
     private final DailyReportMapper mapper;
+
+    public DailyReportServiceImpl(ReportRepository reportRepository,
+                                  UserRepository userRepository,
+                                  ProjectRepository projectRepository,
+                                  @Qualifier(value = "gemini_bean") AiReportService aiReportService,
+                                  DailyReportMapper mapper) {
+        this.reportRepository = reportRepository;
+        this.userRepository = userRepository;
+        this.projectRepository = projectRepository;
+        this.aiReportService = aiReportService;
+        this.mapper = mapper;
+    }
 
     @Transactional
     public DailyReportResponse save(DailyReportRequest request) {
