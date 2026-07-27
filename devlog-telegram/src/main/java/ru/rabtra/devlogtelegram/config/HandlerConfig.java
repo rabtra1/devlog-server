@@ -7,6 +7,8 @@ import ru.rabtra.devlogtelegram.handler.callback.*;
 import ru.rabtra.devlogtelegram.handler.callback.kickMemberCallback.BackToMembersCallbackHandler;
 import ru.rabtra.devlogtelegram.handler.callback.kickMemberCallback.KickMemberCallbackHandler;
 import ru.rabtra.devlogtelegram.handler.callback.kickMemberCallback.MemberCallbackHandler;
+import ru.rabtra.devlogtelegram.handler.callback.reportCallback.GeminiCallbackHandler;
+import ru.rabtra.devlogtelegram.handler.callback.reportCallback.GigaChatCallbackHandler;
 import ru.rabtra.devlogtelegram.handler.callback.reportCallback.ReportsCallbackHandler;
 import ru.rabtra.devlogtelegram.handler.callback.reportCallback.UserReportCallbackHandler;
 import ru.rabtra.devlogtelegram.handler.command.*;
@@ -63,18 +65,22 @@ public class HandlerConfig {
             UserReportCallbackHandler userReport,
             MemberCallbackHandler member,
             KickMemberCallbackHandler kickMember,
-            BackToMembersCallbackHandler backToMembers
+            BackToMembersCallbackHandler backToMembers,
+            GeminiCallbackHandler gemini,
+            GigaChatCallbackHandler gigaChat
     ) {
-        return Map.of(
-            "accept_member", accept,
-            "reject_member", reject,
-            "select_project", selectProject,
-            "create_project", createProject,
-            "reports", reports,
-            "userReport", userReport,
-            "member", member,
-            "kick_member", kickMember,
-            "back_to_members", backToMembers
+        return Map.ofEntries(
+                Map.entry("accept_member", accept),
+                Map.entry("reject_member", reject),
+                Map.entry("select_project", selectProject),
+                Map.entry("create_project", createProject),
+                Map.entry("reports", reports),
+                Map.entry("userReport", userReport),
+                Map.entry("member", member),
+                Map.entry("kick_member", kickMember),
+                Map.entry("back_to_members", backToMembers),
+                Map.entry("gemini", gemini),
+                Map.entry("gigachat", gigaChat)
         );
     }
     

@@ -2,30 +2,33 @@ package ru.rabtra.devlogtelegram.handler.callback.reportCallback;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
-import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
 import org.telegram.telegrambots.meta.api.objects.CallbackQuery;
-import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
-import org.telegram.telegrambots.meta.generics.TelegramClient;
+import org.telegram.telegrambots.meta.api.objects.replykeyboard.InlineKeyboardMarkup;
+import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.InlineKeyboardButton;
 import ru.rabtra.devlogcommon.dto.response.DailyReportResponse;
+import ru.rabtra.devlogtelegram.client.AiClient;
 import ru.rabtra.devlogtelegram.client.DailyReportApiClient;
 import ru.rabtra.devlogtelegram.handler.callback.CallbackHandler;
+import ru.rabtra.devlogtelegram.util.KeyboardUtils;
 import ru.rabtra.devlogtelegram.util.MessageSender;
 import ru.rabtra.devlogtelegram.util.ParseUtils;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Component
 @RequiredArgsConstructor
 @Slf4j
 public class UserReportCallbackHandler implements CallbackHandler {
 
+    private static final int BUTTONS_PER_ROW = 2;
+
     private final DailyReportApiClient dailyReportApiClient;
-    private final TelegramClient client;
     private final MessageSender messageSender;
     private final ParseUtils parseUtils;
+    private final List<AiClient> agents;
 
     @Override
     public void handle(CallbackQuery callback) {
@@ -33,7 +36,11 @@ public class UserReportCallbackHandler implements CallbackHandler {
         String data = callback.getData();
 
         Optional<Long> optReportId = parseUtils.parseId(data, chatId);
-        if (optReportId.isEmpty()) return;
+        if (optReportId.isEmpty()) {
+            log.error("Failed to get a report id for chat {}", chatId);
+            messageSender.sendMessage(chatId, "Ошибка данных. Не получилось найти отчет. Попробуйте снова...");
+            return;
+        }
         Long reportId = optReportId.get();
 
         dailyReportApiClient.getByReportId(reportId)
@@ -43,63 +50,23 @@ public class UserReportCallbackHandler implements CallbackHandler {
                 );
     }
 
-    public void reportExists(Long chatId, DailyReportResponse userReport) {
-        ResponseEntity<DailyReportResponse> response = dailyReportApiClient.generateAi(userReport.getId());
-        if (response.getStatusCode().isSameCodeAs(HttpStatus.INTERNAL_SERVER_ERROR)) {
-            messageSender.sendMessage(chatId, "Произошла ошибка на сервере. Попробуйте позже.");
+    public void reportExists(Long chatId, DailyReportResponse report) {
+        if (report.getAiGeneratedReport() != null) {
+            messageSender.sendMessage(chatId, report.getAiGeneratedReport());
             return;
         }
-        String aiReport = Optional.ofNullable(response.getBody())
-                .map(DailyReportResponse::getAiGeneratedReport)
-                .orElse("Не удалось сгенерировать отчет. Попробуйте еще раз");
-
-        String safeReport = escapeMarkdown(aiReport);
-        try {
-            client.execute(
-                    SendMessage.builder()
-                            .chatId(chatId)
-                            .text(aiReport)
-                            .parseMode("HTML")
-                            .build()
-            );
-        } catch (TelegramApiException e) {
-            log.warn("Failed to send a report with id {} for chat {}", userReport.getId(), chatId, e);
-            messageSender.sendMessage(chatId, "Не получилось отправить отчет, попробуйте снова.");
-        }
+        List<InlineKeyboardButton> buttons = agents.stream()
+                .map(el -> InlineKeyboardButton.builder()
+                        .text(el.getName())
+                        .callbackData(el.getId() + ":" + report.getId())
+                        .build()
+                )
+                .collect(Collectors.toList());
+        InlineKeyboardMarkup keyboardMarkup = KeyboardUtils.createKeyboard(buttons, BUTTONS_PER_ROW);
+        messageSender.sendMessage(chatId, "Выберите ИИ агента", keyboardMarkup);
     }
 
     public void reportNotExists(Long chatId) {
         messageSender.sendMessage(chatId, "Отчет не был найден, попробуйте снова.");
-    }
-
-    private String escapeMarkdown(String text) {
-        return text
-                .replace("<", "\\<")
-                .replace("&", "\\&")
-                .replace(">", "\\>");
-    }
-
-    private String safeMarkdown(String text) {
-        return text
-                .replace("\\", "\\\\")
-                .replace("_", "\\_")
-                .replace("*", "\\*")
-                .replace("[", "\\[")
-                .replace("]", "\\]")
-                .replace("(", "\\(")
-                .replace(")", "\\)")
-                .replace("~", "\\~")
-                .replace("`", "\\`")
-                .replace(">", "\\>")
-                .replace("#", "\\#")
-                .replace("+", "\\+")
-                .replace("-", "\\-")
-                .replace("=", "\\=")
-                .replace("|", "\\|")
-                .replace("{", "\\{")
-                .replace("}", "\\}")
-                .replace(".", "\\.")
-                .replace("!", "\\!")
-                .replace("-", "\\-");
     }
 }

@@ -28,7 +28,11 @@ public class CreateProjectHandler implements CallbackHandler {
         String data = callback.getData();
 
         Optional<Long> optUserId = parseUtils.parseId(data, chatId);
-        if (optUserId.isEmpty()) return;
+        if (optUserId.isEmpty()) {
+            log.error("Failed to get a user id for chat {}", chatId);
+            messageSender.sendMessage(chatId, "Ошибка данных. Не получилось найти пользователя. Попробуйте снова...");
+            return;
+        }
         Long userId = optUserId.get();
 
         userApiClient.findByUserId(userId)

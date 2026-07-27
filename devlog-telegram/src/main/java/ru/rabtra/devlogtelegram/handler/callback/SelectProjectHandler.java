@@ -32,7 +32,11 @@ public class SelectProjectHandler implements CallbackHandler {
         String data = callback.getData();
 
         Optional<Long> optProjectId = parseUtils.parseId(data, chatId);
-        if (optProjectId.isEmpty()) return;
+        if (optProjectId.isEmpty()) {
+            log.error("Failed to get a project id for chat {}", chatId);
+            messageSender.sendMessage(chatId, "Ошибка данных. Не получилось найти проект. Попробуйте снова...");
+            return;
+        }
         Long projectId = optProjectId.get();
 
         projectApiClient.getProject(projectId)
