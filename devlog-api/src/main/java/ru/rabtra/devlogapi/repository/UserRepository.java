@@ -26,4 +26,16 @@ public interface UserRepository extends JpaRepository<User, Long> {
         WHERE pm.project.id = :projectId
     """)
     List<ProjectMemberDto> findProjectMembersByProjectId(@Param("projectId") Long projectId);
+
+    @Query(
+            """
+            SELECT u.telegramChatId
+            FROM User u
+            JOIN u.projectMembers pm
+            JOIN pm.project p
+            WHERE p.token = :projectToken
+                AND pm.role = 'TEAMLEAD'
+            """
+    )
+    Optional<Long> findProjectTeamlead(@Param("projectToken") String projectToken);
 }

@@ -23,4 +23,6 @@ public interface ProjectRepository extends JpaRepository<Project, Long> {
             """
     )
     List<UserProjectDto> findProjectsByUserId(@Param("userId") Long userId);
+
+    Optional<Project> findProjectByToken(@Param("projectToken") String token);
 }

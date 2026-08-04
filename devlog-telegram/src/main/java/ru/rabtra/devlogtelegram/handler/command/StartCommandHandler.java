@@ -11,6 +11,7 @@ import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.Keyboard
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.KeyboardRow;
 import ru.rabtra.devlogcommon.dto.UserProjectDto;
 import ru.rabtra.devlogtelegram.client.UserApiClient;
+import ru.rabtra.devlogtelegram.service.BotStateService;
 import ru.rabtra.devlogtelegram.util.KeyboardUtils;
 import ru.rabtra.devlogtelegram.util.MessageSender;
 
@@ -24,6 +25,7 @@ public class StartCommandHandler implements CommandHandler {
     private final UserApiClient userApiClient;
     private final MessageSender messageSender;
     private static final int BUTTONS_PER_ROW = 3;
+    private final BotStateService botStateService;
 
     @Override
     public void handle(Message message) {
@@ -37,6 +39,18 @@ public class StartCommandHandler implements CommandHandler {
     }
 
     private void userExists(Long chatId, Long userId) {
+        if (userApiClient.checkIfUserIsDeveloper(userId)) {
+            ReplyKeyboardMarkup keyboard = ReplyKeyboardMarkup.builder()
+                    .keyboardRow(
+                            new KeyboardRow(List.of(
+                                    KeyboardButton.builder().text("Вступить в проект").build()
+                            ))
+                    )
+                    .resizeKeyboard(true)
+                    .build();
+            messageSender.sendMessage(chatId, "Выберите действие", keyboard);
+            return;
+        }
         List<UserProjectDto> userProjects = userApiClient.getUserProjects(userId);
         List<InlineKeyboardButton> keyboardButtons = userProjects.stream()
                 .map(p -> InlineKeyboardButton.builder()

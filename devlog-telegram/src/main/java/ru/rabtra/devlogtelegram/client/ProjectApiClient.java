@@ -3,14 +3,13 @@ package ru.rabtra.devlogtelegram.client;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.ParameterizedTypeReference;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
-import org.springframework.web.client.RestClientException;
 import ru.rabtra.devlogcommon.dto.ProjectMemberDto;
 import ru.rabtra.devlogcommon.dto.request.CreateProjectRequest;
 import ru.rabtra.devlogcommon.dto.response.ProjectResponse;
+import ru.rabtra.devlogcommon.dto.response.UserResponse;
 import ru.rabtra.devlogcommon.model.Role;
 
 import java.util.List;
@@ -22,24 +21,20 @@ import java.util.Optional;
 public class ProjectApiClient {
     private final RestClient restClient;
 
-    public ResponseEntity<ProjectResponse> createProject(CreateProjectRequest createProjectRequest) {
-        try {
-            return restClient.post()
-                    .uri("/api/projects")
-                    .body(createProjectRequest)
-                    .retrieve()
-                    .toEntity(ProjectResponse.class);
-        } catch(RestClientException ex) {
-            log.error("Error calling createProject API: {}", ex.getMessage());
-            return ResponseEntity.status(503).build();
-        }
+    public void createProject(CreateProjectRequest createProjectRequest) {
+        restClient.post()
+                .uri("/api/projects")
+                .body(createProjectRequest)
+                .retrieve()
+                .body(ProjectResponse.class);
     }
 
-    public Boolean kickDeveloper(Long projectId, Long userId) {
-        return restClient.delete()
+    public boolean kickDeveloper(Long projectId, Long userId) {
+        Boolean response = restClient.delete()
                 .uri("/api/projects/{projectId}/members/{userId}", projectId, userId)
                 .retrieve()
                 .body(Boolean.class);
+        return response != null ? response : false;
     }
 
     public Role getRole(Long projectId, Long telegramId) {
@@ -65,5 +60,24 @@ public class ProjectApiClient {
                 .uri("/api/projects/{id}/members", projectId)
                 .retrieve()
                 .body(new ParameterizedTypeReference<>(){});
+    }
+
+    public void addDeveloper(Long userId, Long projectId) {
+        restClient.post()
+                .uri("api/projects/user/{userId}/project/{projectId}/members", userId, projectId)
+                .retrieve()
+                .body(UserResponse.class);
+    }
+
+    public Optional<ProjectResponse> findByToken(String token) {
+        try {
+            ProjectResponse response = restClient.get()
+                    .uri("api/projects/token?projectToken={projectToken}", token)
+                    .retrieve()
+                    .body(ProjectResponse.class);
+            return Optional.ofNullable(response);
+        } catch (HttpClientErrorException.NotFound notFound) {
+            return Optional.empty();
+        }
     }
 }

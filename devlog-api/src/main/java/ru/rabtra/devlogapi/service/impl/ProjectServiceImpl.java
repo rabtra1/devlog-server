@@ -9,6 +9,7 @@ import ru.rabtra.devlogapi.mapper.ProjectMapper;
 import ru.rabtra.devlogapi.mapper.UserMapper;
 import ru.rabtra.devlogapi.repository.ProjectMembersRepository;
 import ru.rabtra.devlogapi.repository.ProjectRepository;
+import ru.rabtra.devlogapi.repository.UserRepository;
 import ru.rabtra.devlogapi.service.ProjectService;
 import ru.rabtra.devlogapi.service.UserService;
 import ru.rabtra.devlogcommon.dto.UserProjectDto;
@@ -28,6 +29,7 @@ import java.util.UUID;
 @Slf4j
 public class ProjectServiceImpl implements ProjectService {
     private final ProjectRepository projectRepository;
+    private final UserRepository userRepository;
     private final UserService userService;
     private final ProjectMembersRepository projectMembersRepository;
     private final ProjectMapper mapper;
@@ -59,9 +61,16 @@ public class ProjectServiceImpl implements ProjectService {
                 .orElseThrow(() -> new EntityNotFoundException("Project not found: " + projectId));
     }
 
+    public ProjectResponse findByToken(String token) {
+        Project project = projectRepository.findProjectByToken(token)
+                .orElseThrow(() -> new EntityNotFoundException("Project not found bu token: " + token));
+        return mapper.toResponse(project);
+    }
+
     @Transactional
-    public UserResponse addDeveloper(UserRequest userRequest, Long projectId) {
-        User user = userService.findOrCreate(userRequest);
+    public UserResponse addDeveloper(Long userId, Long projectId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new EntityNotFoundException("User not found: " + userId));
         ProjectMembers projectMember = ProjectMembers.builder()
                 .id(new ProjectMembersKey(projectId, user.getId()))
                 .project(findProject(projectId))
@@ -74,12 +83,14 @@ public class ProjectServiceImpl implements ProjectService {
     }
 
     @Transactional
-    public void kickMember(Long projectId, Long userId) {
+    public boolean kickMember(Long projectId, Long userId) {
         int kicked = projectMembersRepository.kickMember(projectId, userId);
         if (kicked > 0) {
             log.info("Kick user {} from project {}", userId, projectId);
+            return true;
         } else {
             log.warn("Failed to kick user {} from project {}", userId, projectId);
+            return false;
         }
     }
 

@@ -27,7 +27,8 @@ public class HandlerConfig {
         ProjectTokenHandler token,
         ProjectMembersHandler members,
         ReportsCommandHandler reports,
-        BackToStartMenu backToStartMenu
+        BackToStartMenu backToStartMenu,
+        JoinProjectCommandHandler joinProject
     ) {
         return Map.of(
             "/start", start,
@@ -36,7 +37,8 @@ public class HandlerConfig {
             "Уникальный токен", token,
             "Участники", members,
             "Отчеты", reports,
-            "Назад к выбору проекта", backToStartMenu
+            "Назад к выбору проекта", backToStartMenu,
+            "Вступить в проект", joinProject
         );
     }
 

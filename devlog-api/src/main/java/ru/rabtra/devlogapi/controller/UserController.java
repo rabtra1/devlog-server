@@ -1,11 +1,13 @@
 package ru.rabtra.devlogapi.controller;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import ru.rabtra.devlogapi.service.ProjectService;
 import ru.rabtra.devlogapi.service.UserService;
 import ru.rabtra.devlogcommon.dto.UserProjectDto;
+import ru.rabtra.devlogcommon.dto.request.UserRequest;
 import ru.rabtra.devlogcommon.dto.response.UserResponse;
 
 import java.util.List;
@@ -17,6 +19,11 @@ public class UserController {
 
     private final UserService userService;
     private final ProjectService projectService;
+
+    @PostMapping
+    public ResponseEntity<UserResponse> save(@RequestBody @Valid UserRequest userRequest) {
+        return ResponseEntity.ok(userService.save(userRequest));
+    }
 
     @GetMapping
     public ResponseEntity<List<UserResponse>> getUsers() {
@@ -42,5 +49,15 @@ public class UserController {
     public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
         userService.deleteById(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/{userId}/isDev")
+    public ResponseEntity<Boolean> checkIfUserIsDeveloper(@PathVariable Long userId) {
+        return ResponseEntity.ok(userService.checkIfUserIsDeveloper(userId));
+    }
+
+    @GetMapping("/{projectToken}/teamlead")
+    public ResponseEntity<Long> getTeamleadChatIdByProjectToken(@PathVariable String projectToken) {
+        return ResponseEntity.ok(userService.findProjectTeamlead(projectToken));
     }
 }

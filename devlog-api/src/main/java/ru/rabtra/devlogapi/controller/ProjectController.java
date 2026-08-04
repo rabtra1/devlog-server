@@ -9,7 +9,6 @@ import ru.rabtra.devlogapi.service.ProjectService;
 import ru.rabtra.devlogapi.service.UserService;
 import ru.rabtra.devlogcommon.dto.ProjectMemberDto;
 import ru.rabtra.devlogcommon.dto.request.CreateProjectRequest;
-import ru.rabtra.devlogcommon.dto.request.UserRequest;
 import ru.rabtra.devlogcommon.dto.response.ProjectResponse;
 import ru.rabtra.devlogcommon.dto.response.UserResponse;
 import ru.rabtra.devlogcommon.model.Role;
@@ -31,20 +30,27 @@ public class ProjectController {
                 .body(projectService.save(request.getProjectRequest(), request.getUserRequest()));
     }
 
-    @PostMapping("/{id}/members")
+    @PostMapping("/user/{userId}/project/{projectId}/members")
     public ResponseEntity<UserResponse> addDeveloper(
-            @RequestBody @Valid UserRequest request,
-            @PathVariable Long id
+            @PathVariable Long userId,
+            @PathVariable Long projectId
     ) {
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(projectService.addDeveloper(request, id));
+                .body(projectService.addDeveloper(userId, projectId));
     }
 
     @DeleteMapping("/{id}/members/{userId}")
-    public ResponseEntity<Void> kickMember(@PathVariable Long id, @PathVariable Long userId) {
-        projectService.kickMember(id, userId);
-        return ResponseEntity.noContent().build();
+    public ResponseEntity<Boolean> kickMember(@PathVariable Long id, @PathVariable Long userId) {
+        boolean isKicked = projectService.kickMember(id, userId);
+        return ResponseEntity.ok(isKicked);
     }
+
+    @GetMapping("/token")
+    public ResponseEntity<ProjectResponse> findByToken(@RequestParam("projectToken") String projectToken) {
+        return ResponseEntity.ok(projectService.findByToken(projectToken));
+    }
+
+
 
     @GetMapping
     public ResponseEntity<List<ProjectResponse>> getProjects() {

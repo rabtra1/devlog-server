@@ -13,9 +13,10 @@ import java.util.List;
 public interface ProjectService {
     List<UserProjectDto> findProjectsByUserId(Long userId);
     ProjectResponse save(ProjectRequest projectRequest, UserRequest userRequest);
-    UserResponse addDeveloper(UserRequest userRequest, Long projectId);
-    void kickMember(Long projectId, Long userId);
+    UserResponse addDeveloper(Long userId, Long projectId);
+    boolean kickMember(Long projectId, Long userId);
     List<ProjectResponse> findAll();
     ProjectResponse findById(Long projectId);
     Role getRoleByProjectIdAndTelegramId(Long projectId, Long telegramId);
+    ProjectResponse findByToken(String token);
 }

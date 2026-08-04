@@ -9,6 +9,8 @@ import ru.rabtra.devlogcommon.model.ProjectMembers;
 import ru.rabtra.devlogcommon.model.ProjectMembersKey;
 import ru.rabtra.devlogcommon.model.Role;
 
+import java.util.List;
+
 @Repository
 public interface ProjectMembersRepository extends JpaRepository<ProjectMembers, ProjectMembersKey> {
     @Query(
@@ -21,6 +23,16 @@ public interface ProjectMembersRepository extends JpaRepository<ProjectMembers, 
             """
     )
     Role getRoleByProjectIdAndTelegramId(@Param("projectId") Long projectId, @Param("telegramId") Long telegramId);
+
+    @Query(
+            """
+            SELECT pm.role
+            FROM ProjectMembers pm
+            JOIN pm.user u
+            WHERE pm.user.id = :userId
+            """
+    )
+    List<Role> getRolesByUserId(@Param("userId") Long userId);
 
     @Modifying
     @Query("DELETE FROM ProjectMembers pm WHERE pm.user.id = :userId AND pm.project.id = :projectId")

@@ -41,8 +41,8 @@ public class KickMemberCallbackHandler implements CallbackHandler {
         Long projectId = optProjectId.get();
         Long devTelegramChatId = optDevTelegramChatId.get();
 
-        Boolean isKicked = projectApiClient.kickDeveloper(projectId, userId);
-        if (Boolean.TRUE.equals(isKicked)) {
+        boolean isKicked = projectApiClient.kickDeveloper(projectId, userId);
+        if (isKicked) {
             kicked(chatId, devTelegramChatId);
         } else {
             notKicked(chatId, projectId, userId);

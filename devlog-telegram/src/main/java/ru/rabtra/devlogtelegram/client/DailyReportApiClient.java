@@ -31,7 +31,6 @@ public class DailyReportApiClient {
                     .retrieve()
                     .body(DailyReportResponse.class));
         } catch (HttpClientErrorException.NotFound e) {
-            log.warn("Failed to find a report with id {}", id, e);
             return Optional.empty();
         }
     }

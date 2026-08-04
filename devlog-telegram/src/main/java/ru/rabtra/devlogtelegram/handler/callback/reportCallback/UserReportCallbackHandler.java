@@ -67,6 +67,7 @@ public class UserReportCallbackHandler implements CallbackHandler {
     }
 
     public void reportNotExists(Long chatId) {
+        log.warn("Failed to find a report for chat {}.", chatId);
         messageSender.sendMessage(chatId, "Отчет не был найден, попробуйте снова.");
     }
 }
