@@ -1,0 +1,15 @@
+spring.application.name=devlog-api
+
+spring.datasource.driver-class-name=org.postgresql.Driver
+spring.datasource.url=
+spring.datasource.username=
+spring.datasource.password=
+
+ai.gemini.api.key=
+ai.gemini.model=gemini-3.6-flash
+
+ai.gigachat.api.key=
+ai.gigachat.model=GigaChat-3-Ultra
+ai.gigachat.base-url=https://api.giga.chat/v1
+
+ai.default.agent=gemini
