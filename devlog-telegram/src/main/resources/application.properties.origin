@@ -1,1 +1,7 @@
 spring.application.name=devlog-telegram
+spring.data.redis.host=
+spring.data.redis.port=
+telegram.bot.token=
+telegram.bot.username=
+api.base_url=
+server.port=

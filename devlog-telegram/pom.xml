@@ -58,12 +58,6 @@
             <scope>compile</scope>
         </dependency>
 
-        <dependency>
-            <groupId>ru.rabtra</groupId>
-            <artifactId>devlog-common</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-
 
         <!-- Source: https://mvnrepository.com/artifact/com.google.genai/google-genai -->
         <dependency>

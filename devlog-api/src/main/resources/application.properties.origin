@@ -5,14 +5,10 @@ spring.datasource.url=
 spring.datasource.username=
 spring.datasource.password=
 
-java.net.preferIPv4Stack=true
-java.net.preferIPv6Addresses=false
-
 ai.gemini.api.key=
 ai.gemini.model=gemini-3.6-flash
 
 ai.gigachat.api.key=
-ai.gigachat.auth.token=
 ai.gigachat.model=GigaChat-3-Ultra
 ai.gigachat.base-url=https://api.giga.chat/v1
 
