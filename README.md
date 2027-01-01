@@ -1,36 +1,41 @@
 # devlog-server
-The server part of the DevLog system. Includes API and Telegram Bot as UI
+Серверная часть системы DevLog. Включает API и Telegram-бота в качестве UI
 
-## Links
-* [DevLog](https://github.com/rabtra1/DevLog) - The client part of the DevLog system
+## Ссылки
+- [DevLog](https://github.com/rabtra1/DevLog) — клиентская часть системы DevLog
 
-## Tech stack
-* Java 21
-* Spring Boot
-* Spring Data JPA
-* Spring MVC
-* Lombok
-* Jackson
-* Redis
-* PostgreSQL
-* Telegram Bots Spring Boot Starter
-* Google Gen AI lib
+## Стек технологий
+- Java 21
+- Spring Boot
+- Spring Data JPA
+- Spring MVC
+- Lombok
+- Jackson
+- Redis
+- PostgreSQL
+- Telegram Bots Spring Boot Starter
 
-## Features
-* Project registration
-* Project's unique token
-* Teamlead/Developer registration
-* AI-powered report generation
-* Approval by the teamleader of the developer's entry into the project using a unique token
-* Notification of the teamleader about a new report from the developer
-* an AI-powered chat with teamleader so teamlead can ask any question to the AI about project or project members and the AI will answer it. The question can be like "Hey, what has Max done today?" or "Can you tell me who works bad and who works good?" and any other questions.
+## Возможности
+- Регистрация проекта
+- Уникальный токен проекта
+- Регистрация тимлида/разработчика
+- Генерация отчётов с помощью ИИ
+- Подтверждение тимлидом вступления разработчика в проект по уникальному токену
+- Управление проектом со стороны тимлида
 
-## Roadmap
-- [x] Common models and DTOs
-- [X] REST API
-- [X] Redis integration
-- [X] Teamlead telegram profile
-- [ ] Developer telegram profile
+## Дорожная карта
+- [x] Общие модели и DTO
+- [x] REST API
+- [x] Интеграция с Redis
+- [x] Интеграция с AI (Gemini/GigaChat)
+- [x] Профиль тимлида в Telegram
+- [x] Профиль разработчика в Telegram
+- [ ] Связка CLI-утилиты с API
+- [ ] Ежедневное уведомление тимлиду о количестве собранных отчётов
+- [ ] Чат с ИИ для тимлида, в котором можно задать вопрос об отчетах (например: "Что сделал Михаил за месяц?") 
 
-## Quick Start
-It has not finished yet, but you can start chatting with the bot if it's running: @devlog_project_bot
+## Быстрый старт
+1. Поднять PostgreSQL и Redis
+2. `mvn clean install`
+3. Запустить API: `mvn -pl devlog-api spring-boot:run`
+4. Запустить Telegram-бота: `mvn -pl devlog-telegram spring-boot:run`
